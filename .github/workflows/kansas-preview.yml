@@ -1,0 +1,42 @@
+name: Review Kansas atlas changes
+
+on:
+  push:
+    branches: ['kansas-map-usability']
+    paths: ['public/kansas/**', 'scripts/*kansas*', 'tests/*kansas*', '.github/workflows/kansas-preview.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Kansas pipeline
+        run: python3 -m unittest discover -s tests -p 'test_kansas*.py'
+      - name: Build official GIS and Census snapshot
+        run: python3 scripts/build_kansas.py --output public/kansas --require-complete
+      - name: Prepare isolated atlas test site
+        run: |
+          mkdir -p _site/kansas
+          cp -R public/kansas/. _site/kansas/
+      - name: Install Chromium checks
+        run: |
+          npm install --no-save --package-lock=false playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Test Kansas map interactions
+        run: node tests/kansas-browser.cjs
+      - name: Export a self-contained review preview
+        run: python3 scripts/build_kansas_preview.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kansas-review-preview
+          path: |
+            preview/
+            test-results/
