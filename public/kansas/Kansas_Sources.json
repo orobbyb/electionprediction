@@ -544,5 +544,61 @@
     "url": "https://johnsoncountypost.com/2026/11/20/waterone-rate-data-centers-302235/",
     "kind": "Local newspaper / digital reporting",
     "date": "November 20, 2026"
+  },
+  {
+    "id": "79",
+    "title": "Barber County: primary agreement and project documents",
+    "url": "https://barber.ks.gov/data-center.html",
+    "kind": "County primary source",
+    "date": "Reviewed December 17, 2026"
+  },
+  {
+    "id": "80",
+    "title": "Barber County Development: community benefit agreement is a later proposed step",
+    "url": "https://www.barbercountydevelopment.com/google-data-center-updates",
+    "kind": "Local economic development primary source",
+    "date": "Reviewed December 17, 2026"
+  },
+  {
+    "id": "81",
+    "title": "Emporia: adopted digital infrastructure overlay and annexation documents",
+    "url": "https://www.emporiaks.gov/1592/Digital-Infrastructure-Overlay-District",
+    "kind": "City primary source",
+    "date": "Reviewed December 17, 2026"
+  },
+  {
+    "id": "82",
+    "title": "Bluestem geotechnical exhibit: published site-center coordinates",
+    "url": "https://files.leavenworthcounty.org/gis/Application_Review_Materials/DEV-26-114%20Rezoning%20Western%20Meadowlark%20Power%20Generation%20PUD/Applications/Originals/Exhibits/Exhibit%20E%20-%20Geotechnical%20Investigation.pdf",
+    "kind": "County-filed technical exhibit",
+    "date": "Reviewed December 17, 2026"
+  },
+  {
+    "id": "83",
+    "title": "Greater Topeka Partnership: Compass application address and position of support",
+    "url": "https://topekapartnership.com/growing-topeka/",
+    "kind": "Economic development advocacy primary source",
+    "date": "Reviewed December 17, 2026"
+  },
+  {
+    "id": "84",
+    "title": "Project Catalyst: developer site vicinity, coordinates and proposed stage",
+    "url": "https://www.alcovedevelopment.com/projects/project-catalyst",
+    "kind": "Developer primary source",
+    "date": "Reviewed December 17, 2026"
+  },
+  {
+    "id": "85",
+    "title": "NetApp: Wichita office location",
+    "url": "https://www.netapp.com/company/branch-office-locations/",
+    "kind": "Operator primary source",
+    "date": "Reviewed December 17, 2026"
+  },
+  {
+    "id": "86",
+    "title": "Barber County: reported November litigation over Helium",
+    "url": "https://www.kwch.com/2026/11/07/barber-county-resident-sues-google-county-officials-after-data-center-project-moves-forward/",
+    "kind": "Local reporting",
+    "date": "Reviewed December 17, 2026"
   }
 ]

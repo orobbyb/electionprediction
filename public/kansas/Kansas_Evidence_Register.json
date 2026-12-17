@@ -18,7 +18,24 @@
       ],
       "verification": "County announcement; publication and later amendments should be checked",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Temporary moratorium",
+        "Application pause",
+        "Construction pause",
+        "Unincorporated county",
+        "Sunset date"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "County announcement verifies adoption and scope; publication and later amendments still need confirmation.",
+        "source_ids": [
+          "17"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": true,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-marion",
@@ -36,7 +53,23 @@
       ],
       "verification": "Adopted minutes and signed resolution; publication not independently retrieved",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Temporary moratorium",
+        "Application pause",
+        "Unincorporated county",
+        "Sunset date"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Minutes include adopted Resolution 2026-19; distinguish extension from permanent prohibition.",
+        "source_ids": [
+          "18"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": true,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-sedgwick",
@@ -55,7 +88,25 @@
       ],
       "verification": "Local television report; obtain executed latest resolution and publication",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Temporary moratorium",
+        "Application pause",
+        "Unincorporated county",
+        "Sunset date",
+        "Reported action"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Latest December reporting controls the sunset; white paper is background, not the enacted instrument.",
+        "source_ids": [
+          "19",
+          "76"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": true,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-shawnee",
@@ -74,7 +125,24 @@
       ],
       "verification": "Local reporting; retrieve adopted resolution and exemptions",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Temporary moratorium",
+        "Final-action pause",
+        "Sunset date",
+        "Reported action"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Applications and hearings can continue; this is not an application-acceptance ban.",
+        "source_ids": [
+          "20",
+          "29"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": true,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-leavenworth",
@@ -94,7 +162,26 @@
       ],
       "verification": "Adoption verified in official minutes; final consolidated text still needed",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Zoning standards",
+        "Unincorporated county",
+        "Noise limits",
+        "Decommissioning",
+        "Nonretroactivity"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Adoption is supported by minutes and reporting. Reporting identifies noise/reclamation standards and nonretroactivity; final consolidated operative text remains needed.",
+        "source_ids": [
+          "21",
+          "24",
+          "77"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": true,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-emporia",
@@ -114,7 +201,26 @@
       ],
       "verification": "Do not equate vote approval with uncontested enforceability; no calculated sunset",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Legal challenge",
+        "Power threshold",
+        "Water threshold"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Voter approval does not establish present enforceability. Keep the July overlay and November prohibition in chronological context.",
+        "source_ids": [
+          "22",
+          "23",
+          "73"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-edgerton",
@@ -133,7 +239,24 @@
       ],
       "verification": "Official city pages; future vote and litigation remain open",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Proposed prohibition",
+        "City jurisdiction",
+        "Pending election",
+        "Legal challenge"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "March 2, 2027 vote is pending. The city appeal does not itself stay the election.",
+        "source_ids": [
+          "31",
+          "32"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-americus",
@@ -151,7 +274,23 @@
       ],
       "verification": "Lead only; not counted as a verified current moratorium",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Reported action",
+        "Operative text unverified"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Reporting establishes a ballot-action lead, not certified operative language or current legal effect.",
+        "source_ids": [
+          "24"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-eldorado",
@@ -169,7 +308,23 @@
       ],
       "verification": "Lead only; not counted as a verified current moratorium",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Reported action",
+        "Operative text unverified"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Reporting establishes a ballot-action lead, not certified operative language or current legal effect.",
+        "source_ids": [
+          "24"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-ottawa",
@@ -187,7 +342,23 @@
       ],
       "verification": "Lead only; not counted as a verified current moratorium",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Reported action",
+        "Operative text unverified"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Reporting establishes a ballot-action lead, not certified operative language or current legal effect.",
+        "source_ids": [
+          "24"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "pol-waterone",
@@ -205,7 +376,25 @@
       ],
       "verification": "Local newspaper report; retrieve board minutes, exact end date and final rate action",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location"
+      "location_precision": "Approximate jurisdiction reference point; not a legal boundary or facility location",
+      "tags": [
+        "Utility service pause",
+        "Water supply",
+        "Rate design",
+        "Proposed rates",
+        "Sunset date",
+        "Reported action"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Service territory is not Johnson County or any city boundary. Proposed extra-large-user pricing is not an adopted rate.",
+        "source_ids": [
+          "78"
+        ]
+      },
+      "district_count_category": null,
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference"
     },
     {
       "id": "dc-beale",
@@ -223,7 +412,31 @@
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Development agreement",
+        "Conditional site approval",
+        "Community-benefit commitments",
+        "PILOT / tax incentives",
+        "Water conservation",
+        "Developer-funded infrastructure",
+        "Noise / neighborhood impacts"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "City describes conditional Phase 1 approval, grading, PILOTs and infrastructure commitments. This is not labeled an executed standalone CBA.",
+        "source_ids": [
+          "25"
+        ]
+      },
+      "district_count_category": "approved",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "intersection": "103rd Street and Edgerton Road, De Soto, Kansas",
+      "location_source_ids": [
+        "25"
+      ],
+      "location_note": "City-published campus location at Flint Commerce Center. Intersection is a site-area reference, not a surveyed center."
     },
     {
       "id": "dc-helium",
@@ -237,11 +450,44 @@
       "scope": "Site status and environmental performance require separate verification",
       "end_date": "",
       "source_ids": [
-        "26"
+        "26",
+        "79",
+        "80",
+        "86"
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Development agreement",
+        "Community-benefit commitments",
+        "CBA proposed / not verified executed",
+        "Water conservation",
+        "Noise limits",
+        "Road-use agreement",
+        "Decommissioning",
+        "Legal challenge"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "County lists development, road-use and decommissioning documents. Economic-development page describes a future CBA; do not promote that to an executed CBA. November litigation is reported.",
+        "source_ids": [
+          "26",
+          "79",
+          "80",
+          "86"
+        ]
+      },
+      "district_count_category": "agreement",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "location_source_ids": [
+        "26",
+        "79",
+        "80",
+        "86"
+      ],
+      "location_note": "County documents identify the Sharon area. Exact parcel position is not yet independently established; excluded from precise district counts."
     },
     {
       "id": "dc-compass",
@@ -256,11 +502,39 @@
       "end_date": "",
       "source_ids": [
         "29",
-        "75"
+        "75",
+        "83"
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Conditional-use application",
+        "Proposed conditions",
+        "Water supply",
+        "Noise limits",
+        "Developer-funded infrastructure",
+        "Emergency services",
+        "Local opposition"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "105 staff conditions are proposed; the planning commission did not recommend approval. A staff recommendation is not a final county permit.",
+        "source_ids": [
+          "29",
+          "75",
+          "83"
+        ]
+      },
+      "district_count_category": "proposed",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "address": "3303 SW 77th Street, Wakarusa, Kansas",
+      "location_source_ids": [
+        "83",
+        "75"
+      ],
+      "location_note": "Applicant site address published by the Greater Topeka Partnership; geocoder interpolation is not a parcel boundary."
     },
     {
       "id": "dc-bluestem",
@@ -275,11 +549,42 @@
       "end_date": "",
       "source_ids": [
         "74",
-        "24"
+        "24",
+        "82",
+        "77"
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Proposed campus",
+        "Zoning review",
+        "Water conservation",
+        "Developer-funded infrastructure",
+        "Developer commitment"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "County-filed site and zoning material is more specific than the developer FAQ’s conceptual/no-application wording. Claimed protections remain developer commitments until adopted in binding instruments.",
+        "source_ids": [
+          "74",
+          "24",
+          "82",
+          "77"
+        ]
+      },
+      "district_count_category": "proposed",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "verified_point": {
+        "lat": 39.0696,
+        "lon": -95.0848
+      },
+      "location_source_ids": [
+        "82",
+        "77"
+      ],
+      "location_note": "Center coordinates in a county-filed geotechnical exhibit for a roughly 1,135-acre site; campus extent may cross a district line."
     },
     {
       "id": "dc-emporia",
@@ -295,11 +600,38 @@
       "source_ids": [
         "22",
         "23",
-        "73"
+        "73",
+        "81"
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Proposed campus",
+        "Zoning overlay",
+        "Annexation",
+        "City jurisdiction",
+        "Legal challenge",
+        "Water supply"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "The July 22 overlay and annexations do not equal a final campus construction approval. November ballot prohibition is in legal review.",
+        "source_ids": [
+          "22",
+          "23",
+          "73",
+          "81"
+        ]
+      },
+      "district_count_category": "proposed",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "address": "1771 Road G, Emporia, Kansas",
+      "location_source_ids": [
+        "81"
+      ],
+      "location_note": "One of multiple annexed project properties, not a complete campus footprint. Final permits and ballot-law status remain separate."
     },
     {
       "id": "dc-osawatomie",
@@ -313,11 +645,38 @@
       "scope": "Site status and environmental performance require separate verification",
       "end_date": "",
       "source_ids": [
-        "27"
+        "27",
+        "84"
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Proposed campus",
+        "Zoning review",
+        "Water conservation",
+        "Developer commitment",
+        "Community-benefit negotiations"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Developer coordinates explicitly identify a vicinity, not a surveyed parcel corner. Fiscal hopes and negotiated terms are not measured benefits or an executed CBA.",
+        "source_ids": [
+          "27",
+          "84"
+        ]
+      },
+      "district_count_category": "proposed",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "verified_point": {
+        "lat": 38.5198,
+        "lon": -94.9367
+      },
+      "location_source_ids": [
+        "84"
+      ],
+      "location_note": "Developer explicitly calls this a vicinity pin. Excluded from verified district counts pending site geometry."
     },
     {
       "id": "dc-finney",
@@ -335,7 +694,29 @@
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Proposed campus",
+        "Agricultural land conversion",
+        "Water-rights transfer",
+        "Irrigation comparison",
+        "On-site energy",
+        "Local opposition"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Alternative irrigation baselines differ. A proposed reduction is not a measured outcome; source map only identifies an approximate project area.",
+        "source_ids": [
+          "28"
+        ]
+      },
+      "district_count_category": "proposed",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "location_source_ids": [
+        "28"
+      ],
+      "location_note": "Published regional project map is approximate; no parcel-certified point established. Excluded from precise district counts."
     },
     {
       "id": "dc-damac",
@@ -354,7 +735,32 @@
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Site approval",
+        "Warehouse conversion",
+        "City jurisdiction",
+        "Water conservation",
+        "Developer-funded infrastructure",
+        "Noise / neighborhood impacts",
+        "Legal challenge"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "City lists final site-plan and plat actions. Claims about cooling, noise and bills remain attributed projections; pending ballot litigation is distinct from current approvals.",
+        "source_ids": [
+          "30",
+          "32"
+        ]
+      },
+      "district_count_category": "approved",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "address": "31800 West 196th Street, Edgerton, Kansas",
+      "location_source_ids": [
+        "30"
+      ],
+      "location_note": "City-published existing building address; Census geocoder interpolation, not a survey."
     },
     {
       "id": "dc-tierpoint",
@@ -372,7 +778,26 @@
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate address vicinity; not survey-grade geocoding"
+      "location_precision": "Approximate address vicinity; not survey-grade geocoding",
+      "tags": [
+        "Operating facility",
+        "Colocation"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Operator page identifies an operating facility and street address; no local impact study was located.",
+        "source_ids": [
+          "33"
+        ]
+      },
+      "district_count_category": "operating",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "address": "14500 West 105th Street, Lenexa, Kansas",
+      "location_source_ids": [
+        "33"
+      ],
+      "location_note": "Operating facility address from the operator. Census address interpolation, not a survey."
     },
     {
       "id": "dc-netapp",
@@ -386,11 +811,35 @@
       "scope": "Site status and environmental performance require separate verification",
       "end_date": "",
       "source_ids": [
-        "34"
+        "34",
+        "85"
       ],
       "verification": "Source-confirmed project or facility; location generalized unless stated",
       "as_of": "2026-12-17",
-      "location_precision": "Approximate community reference point; not a verified parcel"
+      "location_precision": "Approximate community reference point; not a verified parcel",
+      "tags": [
+        "Operating research facility",
+        "Water conservation",
+        "Reclaimed water",
+        "Operator-reported performance"
+      ],
+      "tag_review": {
+        "as_of": "2026-12-17",
+        "note": "Research/innovation-campus comparator, not equivalent to a commercial hyperscale campus. Environmental figures are operator-reported.",
+        "source_ids": [
+          "34",
+          "85"
+        ]
+      },
+      "district_count_category": "comparator",
+      "county_policy_area": false,
+      "location_verification": "Generalized jurisdiction or community reference",
+      "address": "1850 Innovation Boulevard, Wichita, Kansas 67208",
+      "location_source_ids": [
+        "85",
+        "34"
+      ],
+      "location_note": "Operator-published research campus address. Shown separately from commercial operating data centers."
     }
   ],
   "sources": [
@@ -939,12 +1388,69 @@
       "url": "https://johnsoncountypost.com/2026/11/20/waterone-rate-data-centers-302235/",
       "kind": "Local newspaper / digital reporting",
       "date": "November 20, 2026"
+    },
+    {
+      "id": "79",
+      "title": "Barber County: primary agreement and project documents",
+      "url": "https://barber.ks.gov/data-center.html",
+      "kind": "County primary source",
+      "date": "Reviewed December 17, 2026"
+    },
+    {
+      "id": "80",
+      "title": "Barber County Development: community benefit agreement is a later proposed step",
+      "url": "https://www.barbercountydevelopment.com/google-data-center-updates",
+      "kind": "Local economic development primary source",
+      "date": "Reviewed December 17, 2026"
+    },
+    {
+      "id": "81",
+      "title": "Emporia: adopted digital infrastructure overlay and annexation documents",
+      "url": "https://www.emporiaks.gov/1592/Digital-Infrastructure-Overlay-District",
+      "kind": "City primary source",
+      "date": "Reviewed December 17, 2026"
+    },
+    {
+      "id": "82",
+      "title": "Bluestem geotechnical exhibit: published site-center coordinates",
+      "url": "https://files.leavenworthcounty.org/gis/Application_Review_Materials/DEV-26-114%20Rezoning%20Western%20Meadowlark%20Power%20Generation%20PUD/Applications/Originals/Exhibits/Exhibit%20E%20-%20Geotechnical%20Investigation.pdf",
+      "kind": "County-filed technical exhibit",
+      "date": "Reviewed December 17, 2026"
+    },
+    {
+      "id": "83",
+      "title": "Greater Topeka Partnership: Compass application address and position of support",
+      "url": "https://topekapartnership.com/growing-topeka/",
+      "kind": "Economic development advocacy primary source",
+      "date": "Reviewed December 17, 2026"
+    },
+    {
+      "id": "84",
+      "title": "Project Catalyst: developer site vicinity, coordinates and proposed stage",
+      "url": "https://www.alcovedevelopment.com/projects/project-catalyst",
+      "kind": "Developer primary source",
+      "date": "Reviewed December 17, 2026"
+    },
+    {
+      "id": "85",
+      "title": "NetApp: Wichita office location",
+      "url": "https://www.netapp.com/company/branch-office-locations/",
+      "kind": "Operator primary source",
+      "date": "Reviewed December 17, 2026"
+    },
+    {
+      "id": "86",
+      "title": "Barber County: reported November litigation over Helium",
+      "url": "https://www.kwch.com/2026/11/07/barber-county-resident-sues-google-county-officials-after-data-center-project-moves-forward/",
+      "kind": "Local reporting",
+      "date": "Reviewed December 17, 2026"
     }
   ],
   "notes": [
     "Non-exhaustive, source-linked research inventory. No record implies a complete statewide census.",
     "All point locations are generalized reference points. Do not use for parcel, setback, district assignment, or siting decisions.",
     "Policy adoption, legal effectiveness, publication, exceptions, and expiration are separate fields of inquiry.",
-    "Do not infer that every data center runs AI or that AI workforce training requires a local data center."
+    "Do not infer that every data center runs AI or that AI workforce training requires a local data center.",
+    "December 17 context update: tags are analytic classifications with source provenance. No executed standalone CBA has been verified. District counts are campus/project records, not buildings; approximate pins are excluded. County-wide coloring is a county-level action indicator and does not extend county zoning into incorporated cities."
   ]
 }

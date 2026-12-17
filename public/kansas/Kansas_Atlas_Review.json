@@ -1,0 +1,294 @@
+{
+  "as_of": "2026-12-17",
+  "records": {
+    "pol-harvey": {
+      "tags": [
+        "Temporary moratorium",
+        "Application pause",
+        "Construction pause",
+        "Unincorporated county",
+        "Sunset date"
+      ],
+      "review_note": "County announcement verifies adoption and scope; publication and later amendments still need confirmation."
+    },
+    "pol-marion": {
+      "tags": [
+        "Temporary moratorium",
+        "Application pause",
+        "Unincorporated county",
+        "Sunset date"
+      ],
+      "review_note": "Minutes include adopted Resolution 2026-19; distinguish extension from permanent prohibition."
+    },
+    "pol-sedgwick": {
+      "tags": [
+        "Temporary moratorium",
+        "Application pause",
+        "Unincorporated county",
+        "Sunset date",
+        "Reported action"
+      ],
+      "review_note": "Latest December reporting controls the sunset; white paper is background, not the enacted instrument."
+    },
+    "pol-shawnee": {
+      "tags": [
+        "Temporary moratorium",
+        "Final-action pause",
+        "Sunset date",
+        "Reported action"
+      ],
+      "review_note": "Applications and hearings can continue; this is not an application-acceptance ban."
+    },
+    "pol-leavenworth": {
+      "tags": [
+        "Zoning standards",
+        "Unincorporated county",
+        "Noise limits",
+        "Decommissioning",
+        "Nonretroactivity"
+      ],
+      "review_note": "Adoption is supported by minutes and reporting. Reporting identifies noise/reclamation standards and nonretroactivity; final consolidated operative text remains needed."
+    },
+    "pol-emporia": {
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Legal challenge",
+        "Power threshold",
+        "Water threshold"
+      ],
+      "review_note": "Voter approval does not establish present enforceability. Keep the July overlay and November prohibition in chronological context."
+    },
+    "pol-edgerton": {
+      "tags": [
+        "Proposed prohibition",
+        "City jurisdiction",
+        "Pending election",
+        "Legal challenge"
+      ],
+      "review_note": "March 2, 2027 vote is pending. The city appeal does not itself stay the election."
+    },
+    "pol-americus": {
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Reported action",
+        "Operative text unverified"
+      ],
+      "review_note": "Reporting establishes a ballot-action lead, not certified operative language or current legal effect."
+    },
+    "pol-eldorado": {
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Reported action",
+        "Operative text unverified"
+      ],
+      "review_note": "Reporting establishes a ballot-action lead, not certified operative language or current legal effect."
+    },
+    "pol-ottawa": {
+      "tags": [
+        "Ballot prohibition",
+        "City jurisdiction",
+        "Reported action",
+        "Operative text unverified"
+      ],
+      "review_note": "Reporting establishes a ballot-action lead, not certified operative language or current legal effect."
+    },
+    "pol-waterone": {
+      "tags": [
+        "Utility service pause",
+        "Water supply",
+        "Rate design",
+        "Proposed rates",
+        "Sunset date",
+        "Reported action"
+      ],
+      "review_note": "Service territory is not Johnson County or any city boundary. Proposed extra-large-user pricing is not an adopted rate."
+    },
+    "dc-beale": {
+      "tags": [
+        "Development agreement",
+        "Conditional site approval",
+        "Community-benefit commitments",
+        "PILOT / tax incentives",
+        "Water conservation",
+        "Developer-funded infrastructure",
+        "Noise / neighborhood impacts"
+      ],
+      "review_note": "City describes conditional Phase 1 approval, grading, PILOTs and infrastructure commitments. This is not labeled an executed standalone CBA.",
+      "district_count_category": "approved",
+      "intersection": "103rd Street and Edgerton Road, De Soto, Kansas",
+      "location_source_ids": [
+        "25"
+      ],
+      "location_note": "City-published campus location at Flint Commerce Center. Intersection is a site-area reference, not a surveyed center."
+    },
+    "dc-helium": {
+      "tags": [
+        "Development agreement",
+        "Community-benefit commitments",
+        "CBA proposed / not verified executed",
+        "Water conservation",
+        "Noise limits",
+        "Road-use agreement",
+        "Decommissioning",
+        "Legal challenge"
+      ],
+      "review_note": "County lists development, road-use and decommissioning documents. Economic-development page describes a future CBA; do not promote that to an executed CBA. November litigation is reported.",
+      "district_count_category": "agreement",
+      "location_source_ids": [
+        "26",
+        "79",
+        "80",
+        "86"
+      ],
+      "location_note": "County documents identify the Sharon area. Exact parcel position is not yet independently established; excluded from precise district counts."
+    },
+    "dc-compass": {
+      "tags": [
+        "Conditional-use application",
+        "Proposed conditions",
+        "Water supply",
+        "Noise limits",
+        "Developer-funded infrastructure",
+        "Emergency services",
+        "Local opposition"
+      ],
+      "review_note": "105 staff conditions are proposed; the planning commission did not recommend approval. A staff recommendation is not a final county permit.",
+      "district_count_category": "proposed",
+      "address": "3303 SW 77th Street, Wakarusa, Kansas",
+      "location_source_ids": [
+        "83",
+        "75"
+      ],
+      "location_note": "Applicant site address published by the Greater Topeka Partnership; geocoder interpolation is not a parcel boundary."
+    },
+    "dc-bluestem": {
+      "tags": [
+        "Proposed campus",
+        "Zoning review",
+        "Water conservation",
+        "Developer-funded infrastructure",
+        "Developer commitment"
+      ],
+      "review_note": "County-filed site and zoning material is more specific than the developer FAQ’s conceptual/no-application wording. Claimed protections remain developer commitments until adopted in binding instruments.",
+      "district_count_category": "proposed",
+      "verified_point": {
+        "lat": 39.0696,
+        "lon": -95.0848
+      },
+      "location_source_ids": [
+        "82",
+        "77"
+      ],
+      "location_note": "Center coordinates in a county-filed geotechnical exhibit for a roughly 1,135-acre site; campus extent may cross a district line."
+    },
+    "dc-emporia": {
+      "tags": [
+        "Proposed campus",
+        "Zoning overlay",
+        "Annexation",
+        "City jurisdiction",
+        "Legal challenge",
+        "Water supply"
+      ],
+      "review_note": "The July 22 overlay and annexations do not equal a final campus construction approval. November ballot prohibition is in legal review.",
+      "district_count_category": "proposed",
+      "address": "1771 Road G, Emporia, Kansas",
+      "location_source_ids": [
+        "81"
+      ],
+      "location_note": "One of multiple annexed project properties, not a complete campus footprint. Final permits and ballot-law status remain separate."
+    },
+    "dc-osawatomie": {
+      "tags": [
+        "Proposed campus",
+        "Zoning review",
+        "Water conservation",
+        "Developer commitment",
+        "Community-benefit negotiations"
+      ],
+      "review_note": "Developer coordinates explicitly identify a vicinity, not a surveyed parcel corner. Fiscal hopes and negotiated terms are not measured benefits or an executed CBA.",
+      "district_count_category": "proposed",
+      "verified_point": {
+        "lat": 38.5198,
+        "lon": -94.9367
+      },
+      "location_source_ids": [
+        "84"
+      ],
+      "location_note": "Developer explicitly calls this a vicinity pin. Excluded from verified district counts pending site geometry."
+    },
+    "dc-finney": {
+      "tags": [
+        "Proposed campus",
+        "Agricultural land conversion",
+        "Water-rights transfer",
+        "Irrigation comparison",
+        "On-site energy",
+        "Local opposition"
+      ],
+      "review_note": "Alternative irrigation baselines differ. A proposed reduction is not a measured outcome; source map only identifies an approximate project area.",
+      "district_count_category": "proposed",
+      "location_source_ids": [
+        "28"
+      ],
+      "location_note": "Published regional project map is approximate; no parcel-certified point established. Excluded from precise district counts."
+    },
+    "dc-damac": {
+      "tags": [
+        "Site approval",
+        "Warehouse conversion",
+        "City jurisdiction",
+        "Water conservation",
+        "Developer-funded infrastructure",
+        "Noise / neighborhood impacts",
+        "Legal challenge"
+      ],
+      "review_note": "City lists final site-plan and plat actions. Claims about cooling, noise and bills remain attributed projections; pending ballot litigation is distinct from current approvals.",
+      "district_count_category": "approved",
+      "address": "31800 West 196th Street, Edgerton, Kansas",
+      "location_source_ids": [
+        "30"
+      ],
+      "location_note": "City-published existing building address; Census geocoder interpolation, not a survey."
+    },
+    "dc-tierpoint": {
+      "tags": [
+        "Operating facility",
+        "Colocation"
+      ],
+      "review_note": "Operator page identifies an operating facility and street address; no local impact study was located.",
+      "district_count_category": "operating",
+      "address": "14500 West 105th Street, Lenexa, Kansas",
+      "location_source_ids": [
+        "33"
+      ],
+      "location_note": "Operating facility address from the operator. Census address interpolation, not a survey."
+    },
+    "dc-netapp": {
+      "tags": [
+        "Operating research facility",
+        "Water conservation",
+        "Reclaimed water",
+        "Operator-reported performance"
+      ],
+      "review_note": "Research/innovation-campus comparator, not equivalent to a commercial hyperscale campus. Environmental figures are operator-reported.",
+      "district_count_category": "comparator",
+      "address": "1850 Innovation Boulevard, Wichita, Kansas 67208",
+      "location_source_ids": [
+        "85",
+        "34"
+      ],
+      "location_note": "Operator-published research campus address. Shown separately from commercial operating data centers."
+    }
+  },
+  "notes": [
+    "Non-exhaustive, source-linked research inventory. No record implies a complete statewide census.",
+    "All point locations are generalized reference points. Do not use for parcel, setback, district assignment, or siting decisions.",
+    "Policy adoption, legal effectiveness, publication, exceptions, and expiration are separate fields of inquiry.",
+    "Do not infer that every data center runs AI or that AI workforce training requires a local data center.",
+    "December 17 context update: tags are analytic classifications with source provenance. No executed standalone CBA has been verified. District counts are campus/project records, not buildings; approximate pins are excluded. County-wide coloring is a county-level action indicator and does not extend county zoning into incorporated cities."
+  ]
+}

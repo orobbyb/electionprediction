@@ -1,0 +1,29 @@
+name: Build Kansas contextual atlas
+on:
+  push:
+    branches: [kansas-atlas-context]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  context:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install research dependencies
+        run: pip install 'pypdf>=5,<7' 'shapely>=2,<3'
+      - name: Build official Census snapshot
+        run: python3 scripts/build_kansas.py --output public/kansas --require-complete
+      - name: Enrich contextual data
+        run: python3 scripts/enrich_kansas.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kansas-context-data
+          path: |
+            public/kansas/Kansas_*.json
+            public/kansas/Kansas_*.geojson
+            public/kansas/vendor/

@@ -55,13 +55,15 @@ def bulk_table(table):
   if not any(x in headers for x in ('GEO_ID','GEOID')):raise ValueError('Unexpected bulk header for '+table+': '+first[:150])
   for values in csv.reader(stream,delimiter=delimiter):
    row=dict(zip(headers,values));geoid=row.get('GEO_ID',row.get('GEOID',''))
+   if geoid=='0400000US20':
+    rows['20']=row
    if geoid.startswith('0500000US20') and len(geoid)==14:
     county=geoid[-5:]
     if county in rows:raise ValueError('Duplicate bulk county '+county)
     rows[county]=row
     # County rows precede tract/block-group data; avoid downloading the rest.
-    if len(rows)==105:break
- if len(rows)!=105:raise ValueError(f'{table}: expected 105 Kansas counties, got {len(rows)}')
+    if len([k for k in rows if len(k)==5])==105:break
+ if len([k for k in rows if len(k)==5])!=105:raise ValueError(f'{table}: expected 105 Kansas counties, got {len(rows)}')
  return {'url':url,'retrieved_at':now(),'rows':rows}
 def percentage(numerator,denominator,numerator_moe,denominator_moe):
  if numerator is None or denominator is None or denominator<=0:return {'estimate':None,'moe':None}
@@ -89,10 +91,12 @@ def bulk_census():
    estimates=[value(table,county,'E',c) for c in cells];moes=[value(table,county,'M',c) for c in cells]
    numerator=sum(estimates) if all(v is not None for v in estimates) else None
    numerator_moe=math.sqrt(sum(v*v for v in moes)) if all(v is not None for v in moes) else None
-   item[field]={**percentage(numerator,value(table,county,'E',1),numerator_moe,value(table,county,'M',1)),'label':label,'numerator_variables':[f'{table}_E{c:03d}' for c in cells],'denominator_variable':table+'_E001'}
+   item[field]={**percentage(numerator,value(table,county,'E',1),numerator_moe,value(table,county,'M',1)),'label':label,'numerator':numerator,'denominator':value(table,county,'E',1),'numerator_moe':numerator_moe,'denominator_moe':value(table,county,'M',1),'numerator_variables':[f'{table}_E{c:03d}' for c in cells],'denominator_variable':table+'_E001'}
   profiles[county]=item
  meta={'retrieved_at':now(),'vintage':'2020-2024 ACS 5-year','source_route':'Official Census table-based summary files','sources':[{k:v for k,v in values[t].items() if k!='rows'} for t in tables],'moe_confidence':0.90,'derived_percentage_note':'Percentages and approximate MOEs calculated from detailed tables; may differ slightly from rounded published Data Profile values.'}
- return {'acs':{**meta,'rows':acs},'profile':{**meta,'rows':profiles}}
+ state={'acs':acs.pop('20'),'profile':profiles.pop('20'),'source':meta,'comparison_note':'Income: Kansas household median, not a mean of county medians. Percentages: statewide population/household denominators. Population: average county population (105 counties).'}
+ state['county_population_mean']=sum(a['B01003_001E'] for a in acs.values())/105
+ return {'acs':{**meta,'rows':acs},'profile':{**meta,'rows':profiles},'state_benchmark':state}
 def join_counties(snapshot,evidence):
  counties=snapshot.get('layers',{}).get('counties',{}).get('data',{}).get('features',[])
  names={f['properties']['NAME'].removesuffix(' County').casefold():str(f['properties']['GEOID']) for f in counties}
