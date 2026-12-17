@@ -26,6 +26,9 @@ const server=createServer(async(req,res)=>{
   const seed={predictions:[{id:'qa-call',state:'Texas',type:'Senate',district:'',winner:'Ken Paxton',party:'Republican',date:'2026-10-31',updatedAt:'2026-10-31T01:00:00Z',confidence:'Low',notes:'QA only'}],history:[]};
   await page.clock.install({time:new Date('2026-11-01T01:00:00Z')});
   await page.addInitScript(({key,seed})=>localStorage.setItem(key,JSON.stringify(seed)),{key,seed});
+  // Freeze source inputs as well as the clock; archived live inputs have no probabilities.
+  const fixture=JSON.parse(await readFile(path.resolve('tests/fixtures/source-data-2026-11-01.json'),'utf8'));
+  await page.route('**/data/source-data.json',route=>route.fulfill({json:fixture}));
   await page.goto(`http://127.0.0.1:${server.address().port}/electionprediction/`);
   await page.waitForFunction(()=>document.getElementById('status').textContent.startsWith('Loaded source snapshots'));
   const before=await page.evaluate(key=>localStorage.getItem(key),key);
@@ -87,3 +90,4 @@ const server=createServer(async(req,res)=>{
   assert.deepEqual(errors,[]);console.log('PASS: map geometry, label positions, linked cards, scenario effects, pick preservation, tabs, desktop/mobile layout.');
  }finally{await browser.close();server.close();}
 })().catch(error=>{console.error(error);server.close();process.exitCode=1;});
+

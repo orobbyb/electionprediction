@@ -1,0 +1,599 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-10-31T08:55:43Z",
+  "updatedBy": "daily-election-data-refresh",
+  "refresh": {
+    "attemptedAt": "2026-10-31T08:55:43Z",
+    "notes": "Kalshi values were verified on official race market pages because both official public API hosts were inaccessible. All tracked RCP race averages and map ratings were verified from current official pages. Sabato and Cook returned HTTP 403; their last verified ratings were preserved and marked stale, with no values invented.",
+    "failures": [
+      {
+        "source": "kalshi-api",
+        "status": "blocked",
+        "error": "Calls to api.elections.kalshi.com and external-api.kalshi.com were inaccessible in the refresh environment.",
+        "at": "2026-10-31T08:55:43Z"
+      },
+      {
+        "source": "sabato",
+        "status": "unavailable",
+        "error": "The official rating-changes page returned HTTP 403; last verified ratings were preserved and marked stale.",
+        "at": "2026-10-31T08:55:43Z"
+      },
+      {
+        "source": "cook",
+        "status": "unavailable",
+        "error": "Direct Cook Senate and Governor ratings pages returned HTTP 403; last verified ratings were preserved and marked stale.",
+        "at": "2026-10-31T08:55:43Z"
+      }
+    ]
+  },
+  "sources": {
+    "kalshi": {
+      "name": "Kalshi odds",
+      "url": "https://kalshi.com/category/elections/midterms/states",
+      "apiUrl": "https://external-api.kalshi.com/trade-api/v2/markets",
+      "status": "verified-page-fallback",
+      "fetchedAt": "2026-10-31T08:55:43Z",
+      "lastAttemptedAt": "2026-10-31T08:55:43Z"
+    },
+    "rcp": {
+      "name": "RCP polls",
+      "url": "https://www.realclearpolling.com/maps/senate/2026/toss-up",
+      "status": "verified",
+      "fetchedAt": "2026-10-31T08:55:43Z",
+      "lastAttemptedAt": "2026-10-31T08:55:43Z"
+    },
+    "sabato": {
+      "name": "Sabato's Crystal Ball",
+      "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+      "status": "unavailable",
+      "fetchedAt": "2026-10-27T09:00:49Z",
+      "lastAttemptedAt": "2026-10-31T08:55:43Z",
+      "note": "Senate ratings last verified Oct. 14, 2026; governor ratings last verified Oct. 22, 2026.",
+      "error": "Official rating-changes page returned HTTP 403; last verified values preserved."
+    },
+    "cook": {
+      "name": "Cook Political Report",
+      "url": "https://www.cookpolitical.com/ratings",
+      "status": "unavailable",
+      "fetchedAt": "2026-10-23T08:57:36Z",
+      "error": "Direct ratings pages returned HTTP 403; last verified values preserved.",
+      "lastAttemptedAt": "2026-10-31T08:55:43Z"
+    }
+  },
+  "races": {
+    "texas|senate": {
+      "state": "Texas",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senatetx/texas-senate-race/senatetx-26",
+          "value": "Talarico 71%; Paxton 29%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/polls/senate/general/2026/texas/talarico-vs-paxton",
+          "value": "Talarico 48.8%; Paxton 47.0%; Talarico +1.8; Rating: Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-28",
+          "note": "RCP average dated 10/8-10/28."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-08-26"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488686",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-08-20",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "ohio|senate": {
+      "state": "Ohio",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senateohs/special-senate-election-in-ohio/senateohs-26",
+          "value": "Brown 71%; Husted 29%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/polls/senate/special-election/2026/ohio/husted-vs-brown",
+          "value": "Brown 47.9%; Husted 45.3%; Brown +2.6; Rating: Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-26",
+          "note": "RCP average dated 10/5-10/26."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-06-11"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488651",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-04-13",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "michigan|senate": {
+      "state": "Michigan",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senatemi/michigan-senate-race/senatemi-26",
+          "value": "El-Sayed 75%; Rogers 25%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/polls/senate/general/2026/michigan/rogers-vs-el-sayed",
+          "value": "El-Sayed 49.1%; Rogers 45.6%; El-Sayed +3.5; Rating: Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-29",
+          "note": "RCP average dated 9/28-10/29."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Leans Democratic",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-09-22"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488606",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2025-02-11",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "iowa|senate": {
+      "state": "Iowa",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senateia/iowa-senate-race/senateia-26",
+          "value": "Turek 45%; Hinson 55%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/polls/senate/general/2026/iowa/turek-vs-hinson",
+          "value": "Turek 45.5%; Hinson 46.0%; Hinson +0.5; Rating: Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-28",
+          "note": "RCP average dated 9/29-10/28."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-09-22"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488566",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-08-20",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "kansas|senate": {
+      "state": "Kansas",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senateks/kansas-senate-race/senateks-26",
+          "value": "Hamilton 51%; Marshall 49%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/senate/2026/toss-up",
+          "value": "Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-09",
+          "note": "Current RCP Senate map classification; no race average captured."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-10-14"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488581",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-10-06",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "alaska|senate": {
+      "state": "Alaska",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senateak/alaska-senate-race/senateak-26",
+          "value": "Democrat 70%; Republican 30%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi party-level race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/senate/2026/toss-up",
+          "value": "Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-09",
+          "note": "Current RCP Senate map classification; no race average captured."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Leans Democratic",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-10-06"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488531",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-07-01",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "nebraska|senate": {
+      "state": "Nebraska",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senatene/nebraska-senate-race/senatene-26",
+          "value": "Osborn 28%; Ricketts 74%; Burbank 0.2%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/senate/2026/toss-up",
+          "value": "Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-25",
+          "note": "Current RCP Senate map classification."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Leans Republican",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-10-14"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488631",
+          "value": "Likely Republican",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-04-13",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "ohio|governor": {
+      "state": "Ohio",
+      "office": "Governor",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/govpartyoh/ohio-governor/govpartyoh-26",
+          "value": "Acton 79%; Ramaswamy 21%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/governor/2026/toss-up",
+          "value": "Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-09",
+          "note": "Current RCP Governor map classification."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Leans Democratic",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-10-22"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/governor/race/479566",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-07-10",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "texas|governor": {
+      "state": "Texas",
+      "office": "Governor",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/govpartytx/texas-governor/govpartytx-26",
+          "value": "Hinojosa 36%; Abbott 64%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/governor/2026/toss-up",
+          "value": "Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-09",
+          "note": "Current RCP Governor map classification."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Leans Republican",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-09-22"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/governor/race/479606",
+          "value": "Leans Republican",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-10-01",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "nevada|governor": {
+      "state": "Nevada",
+      "office": "Governor",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/govpartynv/nevada-governor/govpartynv-26",
+          "value": "Ford 75%; Lombardo 25%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/governor/2026/toss-up",
+          "value": "Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-09",
+          "note": "Current RCP Governor map classification."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-09-22"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/governor/race/479546",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2025-01-23",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "georgia|governor": {
+      "state": "Georgia",
+      "office": "Governor",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/govpartyga/georgia-governor/govpartyga-26",
+          "value": "Bottoms 66%; Jackson 34%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/governor/2026/toss-up",
+          "value": "Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-09",
+          "note": "Current RCP Governor map classification."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-03-19"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/governor/race/479486",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2025-01-23",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "vermont|governor": {
+      "state": "Vermont",
+      "office": "Governor",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/govpartyvt/vermont-governor/govpartyvt-26",
+          "value": "Janoo 24%; Scott 76%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/maps/governor/2026/toss-up",
+          "value": "Leans GOP",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-09",
+          "note": "Current RCP Governor map classification."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Likely Republican",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2026-09-29"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/governor/race/479611",
+          "value": "Likely Republican",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2026-10-13",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    },
+    "maine|senate": {
+      "state": "Maine",
+      "office": "Senate",
+      "sources": {
+        "kalshi": {
+          "url": "https://kalshi.com/markets/senateme/maine-senate-race/senateme-26",
+          "value": "Jackson 69%; Collins 31%",
+          "status": "verified-page-fallback",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": null,
+          "note": "Official Kalshi race market page; API endpoints blocked."
+        },
+        "rcp": {
+          "url": "https://www.realclearpolling.com/polls/senate/general/2026/collins-vs-jackson",
+          "value": "Jackson 48.7%; Collins 47.3%; Jackson +1.4; Rating: Toss Up",
+          "status": "verified",
+          "fetchedAt": "2026-10-31T08:55:43Z",
+          "publishedAt": "2026-10-26",
+          "note": "RCP average dated 9/23-10/26."
+        },
+        "sabato": {
+          "url": "https://centerforpolitics.org/crystalball/2026-rating-changes/",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-27T09:00:49Z",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Official rating-changes page returned HTTP 403; last verified value preserved.",
+          "publishedAt": "2025-10-14"
+        },
+        "cook": {
+          "url": "https://www.cookpolitical.com/senate/race/488601",
+          "value": "Toss Up",
+          "status": "stale",
+          "fetchedAt": "2026-10-23T08:57:36Z",
+          "publishedAt": "2025-10-14",
+          "note": "Direct Cook ratings page returned HTTP 403; value verified from the indexed official race page.",
+          "lastAttemptedAt": "2026-10-31T08:55:43Z",
+          "error": "Direct Cook ratings page returned HTTP 403; last verified value preserved."
+        }
+      }
+    }
+  }
+}
+

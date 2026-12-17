@@ -25,6 +25,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify Kansas data pipeline
+        run: python3 -m unittest discover -s tests -p 'test_kansas*.py'
+      - name: Build Kansas Census and GIS snapshot
+        run: python3 scripts/build_kansas.py --output public/kansas --require-complete
       - run: npm test
       - run: npm run build:pages
       - name: Install browser checks
@@ -32,6 +36,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Verify explorer in Chromium
         run: node tests/explorer-browser.cjs
+      - name: Verify Kansas atlas in Chromium
+        run: node tests/kansas-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -44,3 +50,4 @@ jobs:
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
+
