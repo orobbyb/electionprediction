@@ -36,7 +36,7 @@ def elections():
  for tr in re.findall(r'<tr\b[^>]*>(.*?)</tr>',raw,re.S|re.I):
   cells=[plain(x).strip() for x in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>',tr,re.S|re.I)]
   if len(cells)>=3 and cells[2].strip().isdigit():
-   name=re.sub(r'View Sen\.\s*\w+','',cells[0]).strip();name=re.sub(r'^Sen\.\s*','',name)
+   name=re.split(r'Sen\.\s*',cells[0])[-1].strip()
    senators[int(cells[2])]={'chamber':'senate','district':int(cells[2]),'name':name,'party':cells[1].strip(),'basis':'Continuing senator; official 2025–2026 roster','source_url':u,'status':'Continuing term; check subsequent appointments'}
  if len(senators)!=40:
   for m in re.finditer(r'Sen\.\s+([A-Z][A-Za-z .’\'-]+?)\s+(Republican|Democrat)\s+District\s+(\d+)',clean):
@@ -53,7 +53,7 @@ def elections():
  for r in rows:
   if r['chamber']=='senate':senators[r['district']]=r
  senators[8].update(name='Successor not yet verified',party='Pending',status='Cindy Holscher is governor-elect; do not treat the outgoing senator as the 2027 member',basis='Vacancy / succession to verify before January session')
- return {'as_of':STAMP,'sources':[url,u],'members':[r for r in rows if r['chamber']=='house']+list(senators.values()),'notes':'House: 2026 certified winners. Senate: continuing official roster, updated with certified 2026 specials. Senate 8 successor remains unverified; later vacancies and appointments can change the roster.'}
+ return {'as_of':STAMP,'sources':[url,u,u24],'members':[r for r in rows if r['chamber']=='house']+list(senators.values()),'notes':'House: 2026 certified winners. Senate: continuing official roster, updated with certified 2026 specials. Senate 8 successor remains unverified; later vacancies and appointments can change the roster.'}
 def citypop(snapshot):
  url='https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/cities/totals/sub-est2025_20.csv'
  raw=fetch(url).decode('utf-8-sig');rows=list(csv.DictReader(io.StringIO(raw)));pop=[]

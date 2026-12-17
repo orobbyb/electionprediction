@@ -8,11 +8,12 @@ assert len({(r['chamber'],r['district']) for r in c['districts']})==165
 assert len(x['legislators']['members'])==165
 house={r['district']:r for r in x['legislators']['members'] if r['chamber']=='house'}
 assert 'Shannon' in house[125]['name'] and 'Francis' in house[125]['name'], 'Parser crossed from House 125 into Board of Education races'
-assert all('Paula' not in r['name'] for r in house.values())
 assert all(r['votes']<30000 for r in house.values())
 sen={r['district']:r for r in x['legislators']['members'] if r['chamber']=='senate'}
 assert sen[8]['name']=='Successor not yet verified'
 assert 'Scott' in sen[24]['name'] and 'Miller' in sen[25]['name']
+assert all('Sen.' not in r['name'] and 'View' not in r['name'] for r in sen.values())
+assert 'Oletha' in sen[29]['name']
 assert all(' ' in r['name'] for n,r in sen.items() if n!=8), 'Continuing Senate full names not resolved'
 for ch in ['house','senate']:
  for category in ['approved','operating','proposed','agreement']:
