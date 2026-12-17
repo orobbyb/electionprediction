@@ -2,7 +2,7 @@
 
 Independent public research by Otto Brown. Policy evidence reviewed December 17, 2026.
 
-Python prepares Census geography and county context before publication. The browser displays those saved GeoJSON and JSON layers and can retry live Census services manually. This avoids requiring each visitor to download directly from several external APIs.
+Python prepares Census geography and county context before publication. The browser displays those saved GeoJSON and JSON layers. “Reload saved data” reloads the published snapshot from this site, rather than querying live Census APIs. If a refresh fails, the previously loaded data remain visible with their original dates.
 
 ## Included data
 
@@ -39,8 +39,24 @@ The Python-generated SVG is a static companion using the same county geometry an
 
 KGS water-rights and well-level data, aquifer boundaries, groundwater management districts, USDA soils/cropland, utility territories, permitted backup generators and public schools/hospitals would strengthen site-level research. Add each with its source, date, scale and limitations. Parcel-level joins require reviewed public parcel locations first.
 
-## Brand and licenses
+## Map controls and presentation
 
-The site embeds DM Serif Display and DM Sans, both under the included SIL Open Font Licenses. Colors follow Otto Brown’s forest, midnight, cream and teal palette. Gold is confined to the dark header. Public policy source articles remain owned by their publishers and are linked rather than republished.
+The site uses the device’s system sans-serif font stack on a white background. There are no downloaded web fonts. Marker sizes remain consistent when zooming and when the viewport changes. The map limits panning at each zoom level and Reset view restores the statewide extent.
+
+County shading and county outlines are independent. Numerical legends show fixed, labeled bands for each measure, with gray reserved for unavailable values. District layers identify features on hover or selection; their outlines use distinct colors, with dashed Senate boundaries. When layers overlap, the uppermost visible district or city layer receives area selections. Disable district/city overlays to select a county below them.
+
+Selected evidence appears beside the map on wide screens. On phones it opens in a dismissible bottom sheet. Data vintage, uncertainty and source links remain attached to the selected feature.
+
+## Review preview
+
+After building the snapshot, export a self-contained HTML copy for review:
+
+```bash
+python3 scripts/build_kansas_preview.py
+```
+
+Open `preview/Kansas_Atlas_Preview.html` in a browser. It embeds the GIS snapshot and needs no server or account. The review workflow runs interaction checks and exports that HTML plus desktop/mobile screenshots without publishing to Pages. Policy evidence remains dated independently from the geographic snapshot.
+
+Public policy source articles remain owned by their publishers and are linked rather than republished.
 
 No recurring refresh is scheduled. Rebuild manually when you want new geographic data and separately review policy records.
