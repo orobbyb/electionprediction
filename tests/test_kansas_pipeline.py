@@ -4,6 +4,22 @@ spec=importlib.util.spec_from_file_location('pipeline',Path(__file__).resolve().
 p=importlib.util.module_from_spec(spec);spec.loader.exec_module(p)
 
 class PipelineTests(unittest.TestCase):
+ def test_percentage_and_moe(self):
+  r=p.percentage(25,100,3,0)
+  self.assertEqual(r['estimate'],25)
+  self.assertEqual(r['moe'],3)
+  self.assertIsNone(p.percentage(1,0,1,1)['estimate'])
+  self.assertGreater(p.percentage(50,100,1,10)['moe'],0)
+ def test_bulk_parser_filters_counties(self):
+  from unittest.mock import patch
+  import io
+  header='GEO_ID|B01003_E001|B01003_M001\n'
+  data=header+'0500000US29001|100|2\n'+''.join(f'0500000US20{n:03d}|1000|5\n' for n in range(1,210,2))
+  with patch.object(p.urllib.request,'urlopen',return_value=io.BytesIO(data.encode())):
+   r=p.bulk_table('B01003')
+  self.assertEqual(len(r['rows']),105)
+  self.assertNotIn('29001',r['rows'])
+  self.assertEqual(r['rows']['20001']['B01003_E001'],'1000')
  def test_census_missing_values(self):
   self.assertIsNone(p.numeric('-666666666'))
   self.assertIsNone(p.numeric(None))

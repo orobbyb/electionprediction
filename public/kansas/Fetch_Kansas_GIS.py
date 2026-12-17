@@ -16,7 +16,10 @@ DEFS={
 def now():return datetime.datetime.now(datetime.timezone.utc).isoformat()
 def get(url):
  req=urllib.request.Request(url,headers={'User-Agent':'KansasTTermResearch/1.0'})
- with urllib.request.urlopen(req,timeout=60) as r:j=json.load(r)
+ with urllib.request.urlopen(req,timeout=60) as r:
+  raw=r.read().decode('utf-8')
+  try:j=json.loads(raw)
+  except json.JSONDecodeError:raise ValueError('Census returned non-JSON: '+raw[:500].replace('\n',' '))
  if isinstance(j,dict) and 'error' in j:raise ValueError(j['error'])
  return j
 def fetch_layer(key):
