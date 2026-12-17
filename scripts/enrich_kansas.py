@@ -20,6 +20,7 @@ def elections():
  for line in text.splitlines():
   m=re.search(r'Kansas (House of Representatives|Senate)\s+(\d+)',line)
   if m:cur=('house' if m[1].startswith('House') else 'senate',int(m[2]));races.setdefault(cur,[]);continue
+  if re.search(r'Member.*State Board|District (?:Court|Magistrate|Attorney)|Supreme Court|Court of Appeals|Retention|Constitutional',line,re.I):cur=None
   m=re.search(r'\b(D|R|L|UK)-\s*(.+?)\s+([\d,]+)\s+([\d.]+)%',line)
   if cur and m:races[cur].append({'name':m[2].strip(),'party':m[1],'votes':int(m[3].replace(',','')),'pct':float(m[4])})
  rows=[]
@@ -41,6 +42,14 @@ def elections():
   for m in re.finditer(r'Sen\.\s+([A-Z][A-Za-z .’\'-]+?)\s+(Republican|Democrat)\s+District\s+(\d+)',clean):
    n=int(m[3]);senators[n]={'chamber':'senate','district':n,'name':m[1].strip(),'party':m[2],'basis':'Continuing senator; official 2025–2026 roster','source_url':u,'status':'Continuing term; check subsequent appointments'}
  if len(senators)!=40:raise ValueError('Senate roster incomplete: '+str(len(senators))+' '+clean[-1500:])
+ u24='https://www.sos.ks.gov/elections/24elec/2024-General-Election-Official-Vote-Totals.pdf'
+ text24='\n'.join(p.extract_text(extraction_mode='layout') for p in PdfReader(io.BytesIO(fetch(u24))).pages)
+ for m in re.finditer(r'Kansas Senate\s+(\d+)(.*?)(?=Kansas (?:Senate|House of Representatives)|Member.*State Board|\Z)',text24,re.S):
+  n=int(m[1]);candidates=[]
+  for v in re.finditer(r'\b(D|R|L|UK)-\s*(.+?)\s+([\d,]+)\s+([\d.]+)%',m[2]):candidates.append((int(v[3].replace(',','')),v[2].strip()))
+  if candidates and n in senators:
+   full=max(candidates)[1]
+   if senators[n]['name'].casefold() in full.casefold():senators[n].update(name=full,election_source=u24)
  for r in rows:
   if r['chamber']=='senate':senators[r['district']]=r
  senators[8].update(name='Successor not yet verified',party='Pending',status='Cindy Holscher is governor-elect; do not treat the outgoing senator as the 2027 member',basis='Vacancy / succession to verify before January session')
@@ -74,16 +83,66 @@ def aquifers():
  return {'type':'FeatureCollection','features':features,'sources':sources,'retrieved_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'note':'Regional aquifer extents from KDHE. Overlapping units possible. Not a map of recoverable water, site yield or water rights.'}
 def geocode(address):
  u='https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?'+urllib.parse.urlencode({'address':address,'benchmark':'Public_AR_Current','format':'json'})
- j=get(u);m=j.get('result',{}).get('addressMatches',[])
- if not m:return {'error':'No Census address match','source_url':u}
- a=m[0];return {'lat':a['coordinates']['y'],'lon':a['coordinates']['x'],'matched_address':a['matchedAddress'],'source_url':u,'precision':'Census address interpolation; not a surveyed parcel'}
+ try:
+  j=get(u);m=j.get('result',{}).get('addressMatches',[])
+  if m:
+   a=m[0];return {'lat':a['coordinates']['y'],'lon':a['coordinates']['x'],'matched_address':a['matchedAddress'],'source_url':u,'precision':'Census address interpolation; not a surveyed parcel','score':100,'match_type':'StreetAddress'}
+ except Exception:pass
+ u='https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?'+urllib.parse.urlencode({'SingleLine':address,'f':'json','outFields':'Addr_type,Match_addr','maxLocations':1,'countryCode':'USA'})
+ j=get(u);m=j.get('candidates',[])
+ if not m or m[0].get('score',0)<95:return {'error':'No high-confidence address match','source_url':u}
+ a=m[0];return {'lat':a['location']['y'],'lon':a['location']['x'],'matched_address':a['address'],'source_url':u,'precision':'Esri address or intersection match; not a surveyed parcel','score':a['score'],'match_type':a.get('attributes',{}).get('Addr_type')}
+def services():
+ urls={'highways':'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTransportation/MapServer','rivers':'https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer','satellite':'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'}
+ out={}
+ for key,url in urls.items():
+  j=get(url+'?f=json')
+  if not j.get('tileInfo'):raise ValueError(key+' does not expose a tiled map')
+  out[key]={'url':url,'description':plain(j.get('description',''))[:400],'attribution':j.get('copyrightText',''),'verified_at':STAMP}
+ return out
 def vendor():
  d=PUB/'vendor';d.mkdir(exist_ok=True)
  for f in ['leaflet.js','leaflet.css']:(d/f).write_bytes(fetch('https://unpkg.com/leaflet@1.9.4/dist/'+f))
  (d/'leaflet-LICENSE.txt').write_bytes(fetch('https://unpkg.com/leaflet@1.9.4/LICENSE'))
+def district_context(snapshot,enrichment,seed,evidence):
+ from shapely import make_valid
+ county_names={f['properties']['NAME'].removesuffix(' County').casefold():str(f['properties']['GEOID']) for f in snapshot['layers']['counties']['data']['features']}
+ county_shapes={str(f['properties']['GEOID']):make_valid(shape(f['geometry'])) for f in snapshot['layers']['counties']['data']['features']}
+ cities=snapshot['layers']['cities']['data']['features'];city_union=unary_union([make_valid(shape(f['geometry'])) for f in cities])
+ city_names={f['properties']['BASENAME'].casefold():make_valid(shape(f['geometry'])) for f in cities}
+ records=[];footprints={}
+ reactions={'dc-beale':'City conditionally approved Phase 1; grading and site preparation are reported. [S25]','dc-helium':'County approved development agreements; a resident challenges the process in court. [S26, S79, S86]','dc-compass':'Planning commission did not recommend approval; final county action is pending after the pause. [S29, S75]','dc-bluestem':'County adopted zoning standards, but applicability to this previously initiated project needs review. Developer FAQ and county-filed materials differ in stage. [S24, S74, S77]','dc-emporia':'City adopted annexation and an overlay; voters later supported a prohibition whose legal effect is contested. [S22, S73, S81]','dc-osawatomie':'City officials see tax-base potential; negotiations and zoning review do not establish a final permit. [S27, S84]','dc-finney':'Water officials compare proposed demand with irrigation; residents challenge water and land impacts. [S28]','dc-damac':'City Council overturned a site-plan denial and later approved the plat; petition litigation remains separate. [S30, S32]'}
+ for original in evidence['records']:
+  r=dict(original);r['county_geoid']=county_names.get(r['county'].casefold());details=seed['records'].get(r['id'],{});g=enrichment['geocodes'].get(r['id'],{});location={'description':details.get('location_note',r['location_precision']),'precision':'approximate','source_ids':details.get('location_source_ids',r['source_ids'])};assign=False
+  if 'lat' in g and g.get('match_type') in ('StreetAddress','PointAddress','StreetInt','Subaddress'):
+   r.update(lat=g['lat'],lon=g['lon']);location.update(precision='address/intersection',matched_address=g['matched_address'],geocoder_source=g['source_url'],geocoder_precision=g['precision']);assign=True
+  elif details.get('verified_point'):
+   r.update(details['verified_point']);location['precision']='published site center' if r['id']=='dc-bluestem' else 'developer vicinity';assign=r['id']=='dc-bluestem'
+  r['site_location']=location;r['locality_reaction']=reactions.get(r['id'],'')
+  if assign and r['kind']=='project':
+   point=Point(r['lon'],r['lat']);districts={}
+   if r['county_geoid'] and county_shapes[r['county_geoid']].buffer(.0001).covers(point):
+    for ch in ('house','senate'):
+     hits=[int(f['properties']['BASENAME']) for f in snapshot['layers'][ch]['data']['features'] if make_valid(shape(f['geometry'])).covers(point)]
+     if len(hits)==1:districts[ch]=hits[0]
+   if len(districts)==2:r['district_assignment']={**districts,'method':'Sourced address, intersection or published site-center reference point in Census 2026 polygons; not a full-campus footprint assignment'}
+  if r['kind']=='policy':
+   if r.get('county_policy_area') and r['county_geoid']:
+    footprints[r['id']]=county_shapes[r['county_geoid']].difference(city_union)
+   elif 'City jurisdiction' in r.get('tags',[]) and r['name'].casefold() in city_names:footprints[r['id']]=city_names[r['name'].casefold()]
+  records.append(r)
+ members={(r['chamber'],r['district']):r for r in enrichment['legislators']['members']};rows=[]
+ for ch in ('house','senate'):
+  for f in snapshot['layers'][ch]['data']['features']:
+   n=int(f['properties']['BASENAME']);geom=make_valid(shape(f['geometry']));projects=[r for r in records if r.get('district_assignment',{}).get(ch)==n and r.get('district_count_category')!='comparator'];actions=[]
+   for r in records:
+    a=footprints.get(r['id'])
+    if a is not None and geom.intersects(a) and geom.intersection(a).area>1e-8:actions.append({k:r[k] for k in ['id','name','status','scope','source_ids','tags']})
+   rows.append({'chamber':ch,'district':n,'member':members.get((ch,n)),'projects':projects,'counts':{c:sum(r.get('district_count_category')==c for r in projects) for c in ['operating','approved','proposed','agreement']},'local_actions':actions})
+ return {'as_of':STAMP,'method':'Counts identify selected campus/project reference points with a high-confidence street/intersection match or a published technical site-center coordinate. They are not counts of individual buildings, verified complete campus footprints, or every facility in Kansas. Approximate community/vicinity pins are excluded. One campus may span more than one district; verify parcels before legislative outreach. Approved means a documented site/phase approval, not simply an agreement, incentive or favorable staff recommendation.','records':records,'districts':rows,'unassigned_projects':[r for r in records if r['kind']=='project' and not r.get('district_assignment') and r.get('district_count_category')!='comparator']}
 def run():
  s=json.loads((PUB/'Kansas_GIS_Snapshot.json').read_text());seed=json.loads((PUB/'Kansas_Atlas_Review.json').read_text());out={'as_of':STAMP,'errors':{}}
- jobs={'legislators':elections,'cities':lambda:citypop(s),'aquifers':aquifers,'vendor':vendor}
+ jobs={'legislators':elections,'cities':lambda:citypop(s),'aquifers':aquifers,'vendor':vendor,'services':services}
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
   futs={pool.submit(fn):k for k,fn in jobs.items()}
   for f in concurrent.futures.as_completed(futs):
@@ -92,7 +151,7 @@ def run():
    except Exception as e:out['errors'][k]=str(e);print(k+': '+str(e),file=sys.stderr)
  geocodes={}
  with concurrent.futures.ThreadPoolExecutor(max_workers=5) as pool:
-  futs={pool.submit(geocode,r['address']):i for i,r in seed['records'].items() if r.get('address')}
+  futs={pool.submit(geocode,r.get('address',r.get('intersection'))):i for i,r in seed['records'].items() if r.get('address') or r.get('intersection')}
   for f in concurrent.futures.as_completed(futs):
    k=futs[f]
    try:geocodes[k]=f.result()
@@ -102,5 +161,7 @@ def run():
  write('Kansas_Enrichment.json',out)
  if out['errors']:raise RuntimeError('Enrichment inputs unavailable: '+str(out['errors']))
  write('Kansas_Aquifers.geojson',out.pop('aquifers'));write('Kansas_Enrichment.json',out)
+ context=district_context(s,out,seed,json.loads((PUB/'Kansas_Evidence_Register.json').read_text()));write('Kansas_District_Context.json',context)
+ print('Assigned project points',[(r['id'],r.get('district_assignment')) for r in context['records'] if r['kind']=='project'])
  print('ENRICHMENT COMPLETE',len(out['legislators']['members']),out['cities']['cities'])
 if __name__=='__main__':run()

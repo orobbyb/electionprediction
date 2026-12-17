@@ -27,8 +27,14 @@ jobs:
           node-version: '22'
       - name: Verify Kansas data pipeline
         run: python3 -m unittest discover -s tests -p 'test_kansas*.py'
+      - name: Install Kansas contextual data dependencies
+        run: pip install 'pypdf>=5,<7' 'shapely>=2,<3'
       - name: Build Kansas Census and GIS snapshot
         run: python3 scripts/build_kansas.py --output public/kansas --require-complete
+      - name: Build and check Kansas legislative and geographic context
+        run: |
+          python3 scripts/enrich_kansas.py
+          python3 tests/validate_kansas_context.py
       - run: npm test
       - run: npm run build:pages
       - name: Install browser checks

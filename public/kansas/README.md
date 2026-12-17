@@ -1,62 +1,55 @@
 # Kansas Policy Atlas
 
-Independent public research by Otto Brown. Policy evidence reviewed December 17, 2026.
+Independent research for Otto Brown. Policy and tag review: December 17, 2026. The inventory contains 11 local/utility actions and 10 project or operating-campus examples. It is not a complete statewide census.
 
-Python prepares Census geography and county context before publication. The browser displays those saved GeoJSON and JSON layers. “Reload saved data” reloads the published snapshot from this site, rather than querying live Census APIs. If a refresh fails, the previously loaded data remain visible with their original dates.
+## Map and overlays
 
-## Included data
+The baseline selector offers a plain reference map, OpenStreetMap streets, and Esri World Imagery satellite/aerial imagery. No Google account or API key is required. Imagery varies in date and resolution and is not live. Provider attribution remains visible. Tiles load only for the view requested; no tile scraping or offline prefetch is provided.
 
-- Official Census TIGERweb counties, incorporated places, State House and State Senate polygons, filtered to Kansas (state FIPS 20).
-- 2020–2024 ACS five-year population and median household income, with 90% margins of error.
-- 2020–2024 ACS five-year bachelor’s degree attainment (age 25+), household broadband subscription, and people below poverty level; percentages derived from detailed-table counts with approximate 90% margins of error.
-- Selected inventory of 11 local/utility actions and 10 facilities/proposals, with 78 source references. This is not a complete statewide census.
+Checkboxes independently show counties, incorporated cities, Kansas House and Senate districts, USGS transportation, USGS hydrography, and aquifers from the Kansas Department of Health and Environment. Aquifer extents are regional geologic context, not water rights, available supply or site suitability. The highways service also depicts other transportation features depending on zoom. Additional layers can be added to the overlay registry.
+
+The ten largest incorporated Kansas cities are ranked using July 1, 2025 Census population estimates (Vintage 2025). Their points are Census place internal points. Names remain visible; displaced labels have leader lines. They are not city hall coordinates.
+
+Hover is computed against every checked polygon layer, including polygon holes. A top polygon does not hide county, House or Senate identity. One point can be in overlapping aquifer units.
+
+## County shading and context
+
+County-policy shading fills the county as a geographic indicator of a county-level action. It **does not** extend county zoning into incorporated cities. Only the five reviewed county zoning/pause records are shaded; city votes and WaterOne service policies are not painted across their parent counties. Blank areas mean unreviewed, not unrestricted.
+
+Demographic shading is independent of outline visibility. Every county detail displays 2020–2024 ACS estimates, 90% margins of error and a Kansas benchmark. Population is compared with the mean population of 105 counties. Income is compared with the Kansas household median, not an average of county medians. Education, broadband and poverty percentages use statewide denominators; raw numerator and denominator counts are shown. Percentage gaps use **percentage points**. Differences are descriptive, not significance tests; county and state estimates overlap.
+
+## Tags and source review
+
+The reviewed evidence JSON includes tags and a source-linked review note for every record. Filter by any or all selected tags. Temporary moratoria, application pauses, final-action pauses, ballot prohibitions, proposed votes, zoning standards, development agreements, proposed conditions and utility service pauses are distinct. Tags also cover water, noise, decommissioning, roads, infrastructure funding, agricultural conversion, benefits and litigation.
+
+Community-benefit commitments are distinct from a standalone community benefits agreement. Barber County Development describes a CBA as a future step; no executed standalone CBA was verified. Developer commitments and staff-proposed conditions are not labeled adopted law. Reported ballot leads retain operative-text uncertainty. Some primary PDFs could not be re-extracted; their prior verified facts and current local reporting remain explicitly qualified in the evidence notes. Consult the operative instrument before legal reliance.
+
+New primary sources include Barber County's agreement page, Emporia's digital infrastructure overlay page, the county-filed Bluestem geotechnical exhibit, the Compass site address published by the Greater Topeka Partnership, and developer/operating-facility address pages. Original primary and local reporting links remain in the source register.
+
+## District view
+
+The table contains all 125 House and 40 Senate districts, incoming/continuing member names, separate operating/approved/proposed/agreement-only counts, project references and local actions. Local decisions are **not** evidence of a legislator's personal position.
+
+House names are parsed from the Kansas Secretary of State's certified 2026 general-election totals. Continuing senators are checked against the official Senate roster and 2024 certified winners; certified 2026 special elections override continuing names. Senate District 8's successor remains unverified because Cindy Holscher is governor-elect. New appointments and vacancies must be checked before the January session.
+
+Counts represent selected **campus reference points**, not individual buildings, complete campus footprints, or every facility. They use a high-confidence address/intersection match or a source-published technical site center intersected with Census 2026 polygons. Census/Esri address matches are not surveys. One campus can span districts. Approximate vicinity pins are explicitly excluded and listed below the table. NetApp's innovation/research campus is a comparator, not counted as a commercial operating center. A development agreement alone is not promoted to land-use approval.
+
+Local-action intersections use city polygons for city actions and county-minus-incorporated-city polygons for county zoning actions. Tiny boundary-only contacts are excluded. The Census geography vintage may lag annexations. WaterOne's service area is not inferred from Johnson County and is excluded from polygon-based district intersections.
 
 ## Reproduce
 
-From the repository root:
-
 ```bash
+pip install 'pypdf>=5,<7' 'shapely>=2,<3'
 python3 scripts/build_kansas.py --output public/kansas --require-complete
+python3 scripts/enrich_kansas.py
+python3 tests/validate_kansas_context.py
 python3 -m unittest discover -s tests -p 'test_kansas*.py'
 npm run build:pages
+node tests/kansas-browser.cjs
 ```
 
-The Python pipeline uses the standard library. Census query API requests now require a key; this pipeline instead reads the documented public table-based summary files, streaming only the Kansas county rows. No API key is needed for this bulk-download route. Output includes `Kansas_GIS_Snapshot.json`, `county-summary.csv`, `Kansas_Overview.svg`, `reviewed-records.json`, and `build-report.json`. The strict mode prevents publishing a missing or failed boundary/Census refresh. Without strict mode, it retains previous successful data with original retrieval dates and explicit error metadata.
+The data build reads official Census table-based summary files and retains Kansas state and county rows. The public Census query API is not used and no API key is embedded. Negative sentinel values remain unavailable. Derived percentage MOEs use the ACS subset formula, with a conservative ratio fallback. Numerator-sum MOEs are approximate. See [Census summary files](https://www.census.gov/programs-surveys/acs/data/summary-file.html).
 
-## Interpretation
+The enrichment build downloads and vendors Leaflet 1.9.4 with its BSD license, gets official city estimates and aquifer polygons, checks the legislative roster and resolves only source-identified site addresses. It outputs `Kansas_Enrichment.json`, `Kansas_Aquifers.geojson` and `Kansas_District_Context.json`. Data checks verify all 165 districts, the boundary between legislative and other election contests, benchmark denominators, project count conservation and exclusion of unassigned locations.
 
-Policy review dates and geographic retrieval dates are independent. A new build does not make local legal status current. Check signed instruments, publication, jurisdiction, exceptions, sunsets and litigation before relying on a restriction. A county pin does not extend county zoning into incorporated cities. Utility service pauses are distinct from construction bans.
-
-All pins are generalized community reference points, not verified parcels. The county join uses the county name in the source register; the pipeline intentionally does not assign legislative districts from those coordinates. Do not use these points for setbacks, parcel ownership, environmental exposure calculations or site suitability.
-
-Percentages are calculated from detailed tables B15003, B28002 and B17001. Numerator-sum MOEs use the square root of summed squared MOEs; percentage MOEs use the ACS subset formula with the conservative ratio fallback when needed. These are approximations and may differ from published rounded Data Profiles. See https://www2.census.gov/programs-surveys/acs/tech_docs/statistical_testing/2025_Instructions_for_Stat_Testing_ACS.pdf and https://www.census.gov/programs-surveys/acs/data/summary-file.html.
-
-Census percentages are context measures, not forecasts of AI displacement. Broadband subscription is different from service coverage, quality or speed. ACS measures describe a five-year period; they are not December 2026 headcounts. Negative Census sentinel values are treated as unavailable. Estimates with large margins of error need cautious interpretation.
-
-The Python-generated SVG is a static companion using the same county geometry and inventory. GIS overlays do not demonstrate causation, legal water entitlement, spare electrical capacity or economic benefit.
-
-## Useful next layers
-
-KGS water-rights and well-level data, aquifer boundaries, groundwater management districts, USDA soils/cropland, utility territories, permitted backup generators and public schools/hospitals would strengthen site-level research. Add each with its source, date, scale and limitations. Parcel-level joins require reviewed public parcel locations first.
-
-## Map controls and presentation
-
-The site uses the device’s system sans-serif font stack on a white background. There are no downloaded web fonts. Marker sizes remain consistent when zooming and when the viewport changes. The map limits panning at each zoom level and Reset view restores the statewide extent.
-
-County shading and county outlines are independent. Numerical legends show fixed, labeled bands for each measure, with gray reserved for unavailable values. District layers identify features on hover or selection; their outlines use distinct colors, with dashed Senate boundaries. When layers overlap, the uppermost visible district or city layer receives area selections. Disable district/city overlays to select a county below them.
-
-Selected evidence appears beside the map on wide screens. On phones it opens in a dismissible bottom sheet. Data vintage, uncertainty and source links remain attached to the selected feature.
-
-## Review preview
-
-After building the snapshot, export a self-contained HTML copy for review:
-
-```bash
-python3 scripts/build_kansas_preview.py
-```
-
-Open `preview/Kansas_Atlas_Preview.html` in a browser. It embeds the GIS snapshot and needs no server or account. The review workflow runs interaction checks and exports that HTML plus desktop/mobile screenshots without publishing to Pages. Policy evidence remains dated independently from the geographic snapshot.
-
-Public policy source articles remain owned by their publishers and are linked rather than republished.
-
-No recurring refresh is scheduled. Rebuild manually when you want new geographic data and separately review policy records.
+No recurring refresh is scheduled. Geographic retrieval dates and policy/legal review dates remain independent. A rebuild does not reverify local law. The site uses system sans-serif fonts and white backgrounds.

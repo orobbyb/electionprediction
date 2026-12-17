@@ -114,7 +114,10 @@ def summary(snapshot,records):
   row={'county_geoid':geoid,'county':p['NAME'],'population':numeric(a.get('B01003_001E')),'population_moe':numeric(a.get('B01003_001M')),'median_household_income':numeric(a.get('B19013_001E')),'income_moe':numeric(a.get('B19013_001M'))}
   for field in ('bachelors_pct','broadband_pct','poverty_pct'):
    v=(snapshot.get('profile')or{}).get('rows',{}).get(geoid,{}).get(field,{})
-   row[field]=v.get('estimate');row[field+'_moe']=v.get('moe')
+   row[field]=v.get('estimate');row[field+'_moe']=v.get('moe');row[field+'_numerator']=v.get('numerator');row[field+'_denominator']=v.get('denominator')
+   benchmark=snapshot.get('state_benchmark',{}).get('profile',{}).get(field,{})
+   row['kansas_'+field]=benchmark.get('estimate')
+   row[field+'_difference_pp']=round(v['estimate']-benchmark['estimate'],2) if v.get('estimate') is not None and benchmark.get('estimate') is not None else None
   row['selected_policy_records']=sum(r['county_geoid']==geoid and r['kind']=='policy' for r in records)
   row['selected_project_records']=sum(r['county_geoid']==geoid and r['kind']=='project' for r in records)
   rows.append(row)
