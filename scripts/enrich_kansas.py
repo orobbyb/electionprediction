@@ -49,7 +49,7 @@ def elections():
   for v in re.finditer(r'\b(D|R|L|UK)-\s*(.+?)\s+([\d,]+)\s+([\d.]+)%',m[2]):candidates.append((int(v[3].replace(',','')),v[2].strip()))
   if candidates and n in senators:
    full=max(candidates)[1]
-   if senators[n]['name'].casefold() in full.casefold():senators[n].update(name=full,election_source=u24)
+   if re.sub('[^a-z]','',senators[n]['name'].casefold()) in re.sub('[^a-z]','',full.casefold()):senators[n].update(name=full,election_source=u24)
  for r in rows:
   if r['chamber']=='senate':senators[r['district']]=r
  senators[8].update(name='Successor not yet verified',party='Pending',status='Cindy Holscher is governor-elect; do not treat the outgoing senator as the 2027 member',basis='Vacancy / succession to verify before January session')
@@ -93,11 +93,15 @@ def geocode(address):
  if not m or m[0].get('score',0)<95:return {'error':'No high-confidence address match','source_url':u}
  a=m[0];return {'lat':a['location']['y'],'lon':a['location']['x'],'matched_address':a['address'],'source_url':u,'precision':'Esri address or intersection match; not a surveyed parcel','score':a['score'],'match_type':a.get('attributes',{}).get('Addr_type')}
 def services():
- urls={'highways':'https://basemap.nationalmap.gov/arcgis/rest/services/USGSTransportation/MapServer','rivers':'https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer','satellite':'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'}
+ urls={'highways':'https://carto.nationalmap.gov/arcgis/rest/services/transportation/MapServer','rivers':'https://basemap.nationalmap.gov/arcgis/rest/services/USGSHydroCached/MapServer','satellite':'https://services.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer'}
  out={}
  for key,url in urls.items():
   j=get(url+'?f=json')
-  if not j.get('tileInfo'):raise ValueError(key+' does not expose a tiled map')
+  if key=='highways':
+   if not j.get('layers') or j.get('error'):raise ValueError('Transportation map unavailable')
+   image=fetch(url+'/export?'+urllib.parse.urlencode({'bbox':'-11361933,4439106,-10528500,4865942','bboxSR':3857,'imageSR':3857,'size':'256,256','format':'png32','transparent':'true','layers':'show:8,9,29,30','f':'image'}))
+   if not image.startswith(b'\x89PNG'):raise ValueError('Transportation export did not return a PNG')
+  elif not j.get('tileInfo'):raise ValueError(key+' does not expose a tiled map')
   out[key]={'url':url,'description':plain(j.get('description',''))[:400],'attribution':j.get('copyrightText',''),'verified_at':STAMP}
  return out
 def vendor():

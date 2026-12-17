@@ -1,27 +1,22 @@
-"""Export the built Kansas atlas as a self-contained HTML review copy."""
-import argparse
-import base64
+"""Export the contextual Kansas atlas as one self-contained review HTML file."""
+import argparse,base64,json
 from pathlib import Path
 
-
-def build_preview(site_root: Path, output: Path):
-    html = (site_root / 'index.html').read_text()
-    snapshot = (site_root / 'Kansas_GIS_Snapshot.json').read_text()
-    html = html.replace('<script id="evidence"', '<script id="previewSnapshot" type="application/json">' + snapshot.replace('</', '<\\/') + '</script>\n<script id="evidence"', 1)
-    html = html.replace('<body>', '<body><div style="padding:10px 24px;background:#eff6ff;color:#1e3a8a;font-size:14px;border-bottom:1px solid #bfdbfe"><strong>Review preview.</strong> These changes are not yet published to the live site. Geographic and policy data retain their original dates.</div>', 1)
-    for filename, mime in [('county-summary.csv', 'text/csv'), ('Kansas_Overview.svg', 'image/svg+xml'), ('README.md', 'text/plain')]:
-        source = site_root / filename
-        if source.exists():
-            encoded = base64.b64encode(source.read_bytes()).decode()
-            html = html.replace('href="./' + filename + '"', 'href="data:' + mime + ';base64,' + encoded + '" download="' + filename + '"')
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(html)
-    print(f'Created self-contained review preview: {output}')
-
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('--site-root', type=Path, default=Path('public/kansas'))
-    parser.add_argument('--output', type=Path, default=Path('preview/Kansas_Atlas_Preview.html'))
-    args = parser.parse_args()
-    build_preview(args.site_root, args.output)
+def build_preview(site_root:Path,output:Path):
+ html=(site_root/'index.html').read_text()
+ css=(site_root/'vendor/leaflet.css').read_text()+'\n'+(site_root/'atlas.css').read_text()
+ js=(site_root/'vendor/leaflet.js').read_text()+'\n'+(site_root/'atlas.js').read_text()
+ files=['Kansas_GIS_Snapshot.json','Kansas_Evidence_Register.json','Kansas_Enrichment.json','Kansas_Aquifers.geojson','Kansas_District_Context.json']
+ data={f:json.loads((site_root/f).read_text()) for f in files}
+ html=html.replace('<link rel="stylesheet" href="./vendor/leaflet.css"><link rel="stylesheet" href="./atlas.css">','<style>'+css+'</style>')
+ bundle='<script id="previewData" type="application/json">'+json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')+'</script><script>'+js.replace('</script','<\\/script')+'</script>'
+ html=html.replace('<script src="./vendor/leaflet.js"></script><script src="./atlas.js"></script>',bundle)
+ html=html.replace('<body>','<body><div style="padding:8px 24px;background:#eff6ff;color:#1e3a8a;font-size:13px">Saved review copy · geographic and policy dates remain independent. Street/satellite tiles require internet access.</div>',1)
+ for filename,mime in [('county-summary.csv','text/csv'),('README.md','text/plain'),('Kansas_Atlas_Review.json','application/json'),('Kansas_Sources.json','application/json'),('vendor/leaflet-LICENSE.txt','text/plain')]:
+  source=site_root/filename
+  if source.exists():
+   url='data:'+mime+';base64,'+base64.b64encode(source.read_bytes()).decode()
+   html=html.replace('href="./'+filename+'"','href="'+url+'" download="'+Path(filename).name+'"')
+ output.parent.mkdir(parents=True,exist_ok=True);output.write_text(html);print('Exported',output)
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--site-root',type=Path,default=Path('public/kansas'));p.add_argument('--output',type=Path,default=Path('preview/Kansas_Atlas_Preview.html'));a=p.parse_args();build_preview(a.site_root,a.output)

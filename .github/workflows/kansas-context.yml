@@ -29,6 +29,8 @@ jobs:
           cp -R public/kansas/. _site/kansas/
           npm install --no-save --package-lock=false playwright@1.62.1
           npx playwright install --with-deps chromium
+      - name: Export review HTML
+        run: python3 scripts/build_kansas_preview.py
       - name: Check map and district views
         run: node tests/kansas-browser.cjs
       - uses: actions/upload-artifact@v4
@@ -40,3 +42,4 @@ jobs:
             public/kansas/Kansas_*.geojson
             public/kansas/vendor/
             test-results/
+            preview/

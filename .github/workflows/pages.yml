@@ -35,6 +35,7 @@ jobs:
         run: |
           python3 scripts/enrich_kansas.py
           python3 tests/validate_kansas_context.py
+          python3 scripts/build_kansas_preview.py
       - run: npm test
       - run: npm run build:pages
       - name: Install browser checks
