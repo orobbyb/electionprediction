@@ -82,6 +82,17 @@ def aquifers():
    offset+=1000
    if offset>20000:raise ValueError('Aquifer pagination overflow')
  return {'type':'FeatureCollection','features':features,'sources':sources,'retrieved_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'note':'Regional aquifer extents from KDHE. Overlapping units possible. Not a map of recoverable water, site yield or water rights.'}
+def state_boundary():
+ # Use a single official state geometry: independently generalized county edges do not dissolve cleanly.
+ base='https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer'
+ meta=get(base+'?f=json');layers=[l for l in meta['layers'] if re.fullmatch('States',l['name'],re.I)]
+ if not layers:raise ValueError('Official state layer unavailable')
+ q=urllib.parse.urlencode({'where':"STATE='20'",'outFields':'NAME,GEOID','outSR':4326,'returnGeometry':'true','f':'geojson','geometryPrecision':5,'maxAllowableOffset':.001})
+ data=get(base+'/'+str(layers[0]['id'])+'/query?'+q);features=data.get('features',[])
+ if len(features)!=1 or str(features[0]['properties']['GEOID'])!='20':raise ValueError('Expected one Kansas state polygon')
+ geom=features[0]['geometry']
+ if geom['type']!='Polygon' or len(geom['coordinates'])!=1:raise ValueError('Unexpected Kansas outline topology')
+ return geom
 def geocode(address):
  u='https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?'+urllib.parse.urlencode({'address':address,'benchmark':'Public_AR_Current','format':'json'})
  try:
@@ -150,11 +161,8 @@ def district_context(snapshot,enrichment,seed,evidence):
  return {'as_of':STAMP,'method':'Counts identify selected campus/project reference points with a high-confidence street/intersection match or a published technical site-center coordinate. They are not counts of individual buildings, verified complete campus footprints, or every facility in Kansas. Approximate community/vicinity pins are excluded. One campus may span more than one district; verify parcels before legislative outreach. Approved means a documented site/phase approval, not simply an agreement, incentive or favorable staff recommendation.','records':records,'districts':rows,'unassigned_projects':[r for r in records if r['kind']=='project' and not r.get('district_assignment') and r.get('district_count_category')!='comparator']}
 def run():
  s=json.loads((PUB/'Kansas_GIS_Snapshot.json').read_text());seed=json.loads((PUB/'Kansas_Atlas_Review.json').read_text());out={'as_of':STAMP,'errors':{}}
- state=unary_union([make_valid(shape(f['geometry'])) for f in s['layers']['counties']['data']['features']])
- # Generalized counties can leave internal slivers; an outline must use the exterior only.
- if state.geom_type=='MultiPolygon':state=max(state.geoms,key=lambda g:g.area)
- out['state_boundary']=mapping(Polygon(state.exterior))
- jobs={'legislators':elections,'cities':lambda:citypop(s),'aquifers':aquifers,'vendor':vendor,'services':services}
+ out['state_boundary_source']='https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer'
+ jobs={'state_boundary':state_boundary,'legislators':elections,'cities':lambda:citypop(s),'aquifers':aquifers,'vendor':vendor,'services':services}
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
   futs={pool.submit(fn):k for k,fn in jobs.items()}
   for f in concurrent.futures.as_completed(futs):
