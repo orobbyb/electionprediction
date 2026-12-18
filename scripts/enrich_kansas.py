@@ -146,6 +146,7 @@ def district_context(snapshot,enrichment,seed,evidence):
  return {'as_of':STAMP,'method':'Counts identify selected campus/project reference points with a high-confidence street/intersection match or a published technical site-center coordinate. They are not counts of individual buildings, verified complete campus footprints, or every facility in Kansas. Approximate community/vicinity pins are excluded. One campus may span more than one district; verify parcels before legislative outreach. Approved means a documented site/phase approval, not simply an agreement, incentive or favorable staff recommendation.','records':records,'districts':rows,'unassigned_projects':[r for r in records if r['kind']=='project' and not r.get('district_assignment') and r.get('district_count_category')!='comparator']}
 def run():
  s=json.loads((PUB/'Kansas_GIS_Snapshot.json').read_text());seed=json.loads((PUB/'Kansas_Atlas_Review.json').read_text());out={'as_of':STAMP,'errors':{}}
+ out['state_boundary']=mapping(unary_union([make_valid(shape(f['geometry'])) for f in s['layers']['counties']['data']['features']]))
  jobs={'legislators':elections,'cities':lambda:citypop(s),'aquifers':aquifers,'vendor':vendor,'services':services}
  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
   futs={pool.submit(fn):k for k,fn in jobs.items()}

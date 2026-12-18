@@ -1,7 +1,7 @@
 name: Build Kansas contextual atlas
 on:
   push:
-    branches: [kansas-atlas-context]
+    branches: [kansas-atlas-context, kansas-policy-simulator]
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,7 +32,9 @@ jobs:
       - name: Export review HTML
         run: python3 scripts/build_kansas_preview.py
       - name: Check map and district views
-        run: node tests/kansas-browser.cjs
+        run: |
+          node tests/policy-simulator.cjs
+          node tests/kansas-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

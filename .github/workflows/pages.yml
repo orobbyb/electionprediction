@@ -44,7 +44,9 @@ jobs:
       - name: Verify explorer in Chromium
         run: node tests/explorer-browser.cjs
       - name: Verify Kansas atlas in Chromium
-        run: node tests/kansas-browser.cjs
+        run: |
+          node tests/policy-simulator.cjs
+          node tests/kansas-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
