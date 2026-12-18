@@ -100,8 +100,11 @@ def services():
   j=get(url+'?f=json')
   if key=='highways':
    if not j.get('layers') or j.get('error'):raise ValueError('Transportation map unavailable')
-   image=fetch(url+'/export?'+urllib.parse.urlencode({'bbox':'-11361933,4439106,-10528500,4865942','bboxSR':3857,'imageSR':3857,'size':'256,256','format':'png32','transparent':'true','layers':'show:8,9,29,30','f':'image'}))
+   image=fetch(url+'/export?'+urllib.parse.urlencode({'bbox':'-11361933,4439106,-10528500,4865942','bboxSR':3857,'imageSR':3857,'size':'512,512','dpi':96,'format':'png32','transparent':'true','layers':'show:2,3,8,9,16,17,18,29,30','f':'image'}))
    if not image.startswith(b'\x89PNG'):raise ValueError('Transportation export did not return a PNG')
+   import struct
+   if struct.unpack('>II',image[16:24])!=(512,512):raise ValueError('Transportation export size mismatch')
+   d=ROOT/'test-results';d.mkdir(exist_ok=True);(d/'kansas-highway-service.png').write_bytes(image)
   elif not j.get('tileInfo'):raise ValueError(key+' does not expose a tiled map')
   out[key]={'url':url,'description':plain(j.get('description',''))[:400],'attribution':j.get('copyrightText',''),'verified_at':STAMP}
  return out
