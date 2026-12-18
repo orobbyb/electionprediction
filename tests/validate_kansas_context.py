@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 p=Path('public/kansas')
 s=json.loads((p/'Kansas_GIS_Snapshot.json').read_text());x=json.loads((p/'Kansas_Enrichment.json').read_text());c=json.loads((p/'Kansas_District_Context.json').read_text());e=json.loads((p/'Kansas_Evidence_Register.json').read_text())
+assert x['state_boundary']['type']=='Polygon' and len(x['state_boundary']['coordinates'])==1, 'State outline includes internal county seams'
 assert len(c['districts'])==165
 assert len({(r['chamber'],r['district']) for r in c['districts']})==165
 assert len(x['legislators']['members'])==165
