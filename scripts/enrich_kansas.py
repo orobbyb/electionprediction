@@ -5,6 +5,7 @@ from pathlib import Path
 from pypdf import PdfReader
 from shapely.geometry import shape,Point,mapping
 from shapely.ops import unary_union
+from shapely import make_valid
 ROOT=Path(__file__).resolve().parents[1];PUB=ROOT/'public/kansas'
 STAMP='2026-12-17'
 def fetch(u):
